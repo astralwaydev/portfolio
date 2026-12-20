@@ -2,7 +2,7 @@
 
 Personal portfolio website for **ASTRAL DEV** — Software Developer, Web & App Developer, UI/UX Designer, and Cybersecurity Enthusiast from Tegal, Indonesia.
 
-**Live:** https://astral-portfolio.keyfreshgmail.workers.dev
+**Live:** https://portfolio.astralwaydev.workers.dev
 
 ## Highlights
 
