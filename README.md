@@ -6,34 +6,36 @@ Personal portfolio website for **ASTRAL DEV** — Software Developer, Web & App 
 
 ## Highlights
 
-- Modern dark UI with brand palette (deep navy, cyan, indigo) and glassy cards
-- Fully responsive: desktop, laptop, tablet, and mobile navigation with hamburger menu
-- Hero with animated role rotator and a syntax-styled `profile.ts` code card
-- Sections: About, Services, Skills, Projects, Contact
-- **Projects auto-sync** from the public GitHub API (`astralwaydev`) — new public repositories appear automatically, with a friendly empty state until then
+- Editorial, print-inspired layout: warm paper background, ink typography, a single vermilion accent, hairline rules, and no gradient or glass effects
+- Type pairing: Instrument Serif for display, IBM Plex Sans for body text, IBM Plex Mono for labels and metadata
+- Sections: hero, selected work, about, services, stack, and contact
+- **Projects auto-sync** from the public GitHub API (`astralwaydev`) — new public repositories appear automatically, with a calm empty/error state
+- Live local time in Tegal (WIB, UTC+7) in the hero
+- Fully responsive: desktop, laptop, tablet, and mobile with a text-toggle menu panel
 - Accessible: semantic landmarks, skip link, focus-visible styles, ARIA labels, `prefers-reduced-motion` support
+- Subtle reveal animations are gated behind JavaScript, so all content stays visible without JS
 - Fast and lightweight: static HTML, CSS, and vanilla JavaScript — no build step, no dependencies
-- Open Graph / Twitter card metadata with a custom `og-image.png`
-- Content stays visible without JavaScript (reveal animations only activate when JS is available)
+- Open Graph / Twitter card metadata with a matching 1200x630 `og-image.png`
 
 ## Tech Stack
 
 - HTML5
-- CSS3 (custom properties, grid, flexbox, animations)
-- Vanilla JavaScript (IntersectionObserver, Fetch API)
-- Google Fonts: Space Grotesk & Inter
-- Inline SVG sprite for icons
-- [shields.io](https://shields.io) badges in the GitHub profile README
+- CSS3 (custom properties, grid, flexbox)
+- Vanilla JavaScript (IntersectionObserver, Fetch API, Intl.DateTimeFormat)
+- Google Fonts: Instrument Serif, IBM Plex Sans, IBM Plex Mono
+- Inline SVG sprite for the star mark and arrow icons
+- Cloudflare Workers static assets via Wrangler
 
 ## Project Structure
 
 ```text
 portfolio-site/
-├── index.html      # Page markup, meta tags, inline SVG icon sprite
-├── styles.css      # Theme, layout, responsive rules, animations
-├── script.js       # Mobile nav, role rotator, scroll reveal, GitHub projects
-├── favicon.svg     # Gradient `</>` brand mark
+├── index.html      # Page markup, meta tags, inline SVG sprite
+├── styles.css      # Typography, editorial layout, responsive rules
+├── script.js       # Mobile nav, local time, scroll spy, reveals, GitHub projects
+├── favicon.svg     # Star mark on ink
 ├── og-image.png    # 1200x630 social preview image
+├── wrangler.jsonc  # Cloudflare Worker static assets config
 └── README.md
 ```
 
@@ -51,7 +53,7 @@ Then open `http://localhost:4173`.
 
 ## Deploy
 
-Hosted on **Cloudflare** (Pages, now part of Cloudflare Workers) as a static-assets Worker via Wrangler:
+Hosted on **Cloudflare** as a static-assets Worker via Wrangler:
 
 ```bash
 npx wrangler@latest deploy
@@ -66,4 +68,4 @@ npx wrangler@latest deploy
 
 ---
 
-© 2026 ASTRAL DEV. Built with care in Tegal, Indonesia.
+© 2026 ASTRAL DEV.
