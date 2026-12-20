@@ -2,7 +2,7 @@
 
 Personal portfolio website for **ASTRAL DEV** — Software Developer, Web & App Developer, UI/UX Designer, and Cybersecurity Enthusiast from Tegal, Indonesia.
 
-**Live:** https://astral-portfolio.pages.dev
+**Live:** https://astral-portfolio.keyfreshgmail.workers.dev
 
 ## Highlights
 
@@ -51,11 +51,13 @@ Then open `http://localhost:4173`.
 
 ## Deploy
 
-Hosted on **Cloudflare Pages** via Wrangler direct upload:
+Hosted on **Cloudflare** (Pages, now part of Cloudflare Workers) as a static-assets Worker via Wrangler:
 
 ```bash
-npx wrangler@latest pages deploy . --project-name astral-portfolio --branch main
+npx wrangler@latest deploy
 ```
+
+`wrangler.jsonc` in this repo points `assets.directory` at the repo root, and `.assetsignore` keeps repo/config files out of the upload.
 
 ## Links
 
