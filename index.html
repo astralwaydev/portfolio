@@ -29,6 +29,11 @@
     <symbol id="i-arrow-ne" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></g></symbol>
     <symbol id="i-arrow-down" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></g></symbol>
     <symbol id="i-arrow-up" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5v-11M3.5 7L8 2.5 12.5 7"/></g></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 8h-11M7 3.5L2.5 8 7 12.5"/></g></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></g></symbol>
+    <symbol id="i-star-lg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="0.65" stroke-linecap="round"><path d="M12 1.5v21M1.5 12h21M4.6 4.6l14.8 14.8M19.4 4.6L4.6 19.4"/></g></symbol>
+    <symbol id="i-pause" viewBox="0 0 16 16"><g fill="currentColor"><rect x="3.5" y="3" width="3" height="10"/><rect x="9.5" y="3" width="3" height="10"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 16 16"><path fill="currentColor" d="M4.5 2.8v10.4L13 8z"/></symbol>
   </svg>
 
   <header class="site-header">
@@ -67,10 +72,65 @@
           <p>Tegal, Indonesia — <span id="local-time">--:--</span> WIB</p>
         </div>
 
-        <h1 class="hero-title" id="hero-title">
-          <span class="hero-line">ASTRAL</span>
-          <span class="hero-line">DEV<svg class="hero-star" aria-hidden="true"><use href="#i-star"/></svg></span>
-        </h1>
+        <div class="hero-main">
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-line">ASTRAL</span>
+            <span class="hero-line">DEV<svg class="hero-star" aria-hidden="true"><use href="#i-star"/></svg></span>
+          </h1>
+
+          <aside class="hero-cover" aria-roledescription="carousel" aria-label="Portfolio cover slides">
+            <div class="cover-frame">
+              <div class="cover-track" id="cover-track">
+                <article class="cover-slide cover-slide-1 is-active" role="group" aria-roledescription="slide" aria-label="1 of 4: Design and engineering in one place">
+                  <p class="cover-top"><span>ASTRAL DEV</span><span>Portfolio 2026</span></p>
+                  <svg class="cover-orn cover-1-orn" aria-hidden="true"><use href="#i-star-lg"/></svg>
+                  <p class="cover-display">Design &amp;<br><em>engineering</em><br>in one place.</p>
+                  <p class="cover-foot"><span>Tegal, Indonesia</span><span>GMT+7</span></p>
+                </article>
+
+                <article class="cover-slide cover-slide-2" role="group" aria-roledescription="slide" aria-label="2 of 4: Built in public" aria-hidden="true">
+                  <p class="cover-top"><span>Selected work</span><span>01</span></p>
+                  <svg class="cover-orn cover-2-orn" aria-hidden="true"><use href="#i-star-lg"/></svg>
+                  <p class="cover-display">Built<br>in <em>public.</em></p>
+                  <p class="cover-foot"><span>Portfolio · API</span><span>Open source</span></p>
+                </article>
+
+                <article class="cover-slide cover-slide-3" role="group" aria-roledescription="slide" aria-label="3 of 4: Type, logic, security" aria-hidden="true">
+                  <p class="cover-top"><span>Stack</span><span>02</span></p>
+                  <svg class="cover-orn cover-3-orn" aria-hidden="true"><use href="#i-star-lg"/></svg>
+                  <p class="cover-display">Type,<br><em>logic,</em><br>security.</p>
+                  <p class="cover-foot"><span>Web · Mobile · Security</span></p>
+                </article>
+
+                <article class="cover-slide cover-slide-4" role="group" aria-roledescription="slide" aria-label="4 of 4: Based in Tegal, Indonesia" aria-hidden="true">
+                  <p class="cover-top"><span>Based in</span><span>GMT+7</span></p>
+                  <p class="cover-display">Tegal,<br><em>Indonesia.</em></p>
+                  <p class="cover-foot"><span>06°52′S / 109°08′E</span><span>Available</span></p>
+                </article>
+              </div>
+            </div>
+
+            <div class="cover-controls">
+              <p class="cover-count"><span id="cover-current">01</span><span class="cover-count-sep">/</span>04</p>
+              <div class="cover-ticks" role="group" aria-label="Choose slide">
+                <button class="cover-tick is-active" type="button" aria-label="Show slide 1: Design and engineering in one place" aria-current="true"><span></span></button>
+                <button class="cover-tick" type="button" aria-label="Show slide 2: Built in public"><span></span></button>
+                <button class="cover-tick" type="button" aria-label="Show slide 3: Type, logic, security"><span></span></button>
+                <button class="cover-tick" type="button" aria-label="Show slide 4: Based in Tegal, Indonesia"><span></span></button>
+              </div>
+              <button class="cover-btn cover-pause" type="button" aria-pressed="false" aria-label="Pause slideshow">
+                <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+                <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+              </button>
+              <button class="cover-btn cover-prev" type="button" aria-label="Previous slide">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+              </button>
+              <button class="cover-btn cover-next" type="button" aria-label="Next slide">
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </aside>
+        </div>
 
         <div class="hero-bottom">
           <p class="hero-lead">Independent software developer and UI/UX designer. I build web apps, mobile experiences, and secure systems — from the first sketch to the production release.</p>
@@ -84,6 +144,39 @@
         </div>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>Software development</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>Web development</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>App development</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>UI/UX design</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>Cybersecurity</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>Open to work</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+        </div>
+        <div class="ticker-group">
+          <span>Software development</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>Web development</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>App development</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>UI/UX design</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>Cybersecurity</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+          <span>Open to work</span>
+          <svg class="icon ticker-star"><use href="#i-star"/></svg>
+        </div>
+      </div>
+    </div>
 
     <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="container rail-layout">

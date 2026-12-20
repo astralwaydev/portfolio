@@ -22,6 +22,146 @@
     window.setInterval(tick, 30000);
   }
 
+  const cover = doc.querySelector('.hero-cover');
+  const coverTrack = doc.getElementById('cover-track');
+  if (cover && coverTrack) {
+    const frame = cover.querySelector('.cover-frame');
+    const slides = Array.from(coverTrack.querySelectorAll('.cover-slide'));
+    const ticks = Array.from(cover.querySelectorAll('.cover-tick'));
+    const currentEl = doc.getElementById('cover-current');
+    const pauseBtn = cover.querySelector('.cover-pause');
+    const prevBtn = cover.querySelector('.cover-prev');
+    const nextBtn = cover.querySelector('.cover-next');
+    const DURATION = 6000;
+
+    let slideIndex = 0;
+    let userPaused = false;
+    let keyboardFocus = false;
+    let timer = null;
+    const canAuto = !reduceMotion && slides.length > 1;
+
+    if (pauseBtn && !canAuto) pauseBtn.hidden = true;
+
+    const restartProgress = () => {
+      const activeTick = ticks[slideIndex];
+      if (!activeTick) return;
+      activeTick.classList.remove('is-active');
+      void activeTick.offsetWidth;
+      activeTick.classList.add('is-active');
+    };
+
+    const isRunning = () => canAuto && !userPaused && !keyboardFocus && !doc.hidden;
+
+    const schedule = () => {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = null;
+      }
+      if (!isRunning()) {
+        cover.classList.add('is-paused');
+        return;
+      }
+      cover.classList.remove('is-paused');
+      restartProgress();
+      timer = window.setTimeout(() => show(slideIndex + 1), DURATION);
+    };
+
+    const show = (target) => {
+      const total = slides.length;
+      slideIndex = ((target % total) + total) % total;
+      coverTrack.style.transform = 'translateX(' + -slideIndex * 100 + '%)';
+
+      slides.forEach((slide, i) => {
+        const active = i === slideIndex;
+        slide.classList.toggle('is-active', active);
+        if (active) slide.removeAttribute('aria-hidden');
+        else slide.setAttribute('aria-hidden', 'true');
+      });
+
+      ticks.forEach((tick, i) => {
+        const active = i === slideIndex;
+        tick.classList.toggle('is-active', active);
+        if (active) tick.setAttribute('aria-current', 'true');
+        else tick.removeAttribute('aria-current');
+      });
+
+      if (currentEl) currentEl.textContent = String(slideIndex + 1).padStart(2, '0');
+      schedule();
+    };
+
+    if (slides.length > 1) {
+      if (prevBtn) prevBtn.addEventListener('click', () => show(slideIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => show(slideIndex + 1));
+      ticks.forEach((tick, i) => tick.addEventListener('click', () => show(i)));
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          userPaused = !userPaused;
+          pauseBtn.setAttribute('aria-pressed', String(userPaused));
+          pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+          keyboardFocus = false;
+          schedule();
+        });
+      }
+
+      cover.addEventListener('focusin', (event) => {
+        let visible = false;
+        try {
+          visible = Boolean(event.target.matches && event.target.matches(':focus-visible'));
+        } catch (error) {
+          visible = true;
+        }
+        if (!visible) return;
+        keyboardFocus = true;
+        schedule();
+      });
+      cover.addEventListener('focusout', (event) => {
+        if (!cover.contains(event.relatedTarget)) {
+          keyboardFocus = false;
+          schedule();
+        }
+      });
+      cover.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          show(slideIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          show(slideIndex + 1);
+        }
+      });
+
+      if (frame) {
+        let startX = 0;
+        let startY = 0;
+        let tracking = false;
+        frame.addEventListener('pointerdown', (event) => {
+          if (event.pointerType === 'mouse') return;
+          tracking = true;
+          startX = event.clientX;
+          startY = event.clientY;
+        });
+        const endSwipe = (event) => {
+          if (!tracking) return;
+          tracking = false;
+          const dx = event.clientX - startX;
+          const dy = event.clientY - startY;
+          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+            show(slideIndex + (dx < 0 ? 1 : -1));
+          }
+        };
+        frame.addEventListener('pointerup', endSwipe);
+        frame.addEventListener('pointercancel', () => {
+          tracking = false;
+        });
+      }
+
+      doc.addEventListener('visibilitychange', schedule);
+    }
+
+    schedule();
+  }
+
   const toggle = doc.querySelector('.nav-toggle');
   const nav = doc.getElementById('primary-nav');
   if (toggle && nav) {
@@ -171,6 +311,7 @@
     side.appendChild(arrow);
 
     row.append(num, main, side);
+    row.style.animationDelay = (index * 70) + 'ms';
     return row;
   };
 
